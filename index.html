@@ -4,9 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Metadados do LIVRO (comando 3, item 3). O que estava aqui: lang="en"
-         (site em português), author "Skip" (a plataforma, não o autor) e uma
-         descrição quebrada em três linhas no meio da frase. -->
     <title>Guia Masterclass de Implementação WMS — Eduardo Canal</title>
     <meta
       name="description"
@@ -14,21 +11,60 @@
     />
     <meta name="author" content="Eduardo Canal" />
     <meta name="keywords" content="WMS, logística, armazém, picking, ERP, in house, implementação" />
+    <meta name="theme-color" content="#004f80" />
+    <link rel="canonical" href="https://wmsbaseparaeficiencia.com.br/" />
 
-    <!-- Open Graph: o título e a descrição repetem os da página; a imagem é a
-         capa do livro, que é o que identifica o produto quando o link circula. -->
-    <meta property="og:type" content="book" />
+    <!-- Ícones do site: a CAPA DO LIVRO (pedido de 28/11).
+         Antes era um "W" azul e, antes disso, o favicon padrão do Skip.
+         Ordem importa: o navegador usa o PRIMEIRO que entende. O .ico fica por
+         último porque é o fallback dos antigos; o .svg vem primeiro porque
+         escala em qualquer densidade de tela sem borrar.
+
+         Geração: `scripts/enviar-icones.py` recorta a capa da arte de
+         compartilhamento (right side), monta quadrado com fundo azul e grava
+         o .ico multi-tamanho. PUBLIC/ é copiado como está — sem hash. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-192.png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Open Graph e Twitter: é o que WhatsApp, LinkedIn e Facebook mostram
+         quando o link circula. A imagem tem URL ABSOLUTA de propósito — o
+         WhatsApp ignora caminho relativo. Arquivo: public/og-compartilhamento.jpg,
+         1200x630, capa do livro + título. NÃO usar /og-image.png: aquele arquivo
+         é a arte promocional do Skip ("Construa produtos incríveis"), não o livro. -->
+    <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="WMS Masterclass" />
+    <meta property="og:url" content="https://wmsbaseparaeficiencia.com.br/" />
     <meta property="og:title" content="Guia Masterclass de Implementação WMS — Eduardo Canal" />
     <meta
       property="og:description"
       content="O guia prático para implementar WMS em operação logística in house: integrar ERP, escolher o sistema e construir a base para a eficiência do armazém."
     />
-    <!-- A capa é processada pelo bundler (o hash no nome é do build), então a
-         URL estável é /og-image.png — o arquivo público que o projeto já tem.
-         Apontar para /assets/capa-livro.jpg daria 404 em produção. -->
-    <meta property="og:image" content="/og-image.png" />
+    <meta
+      property="og:image"
+      content="https://wmsbaseparaeficiencia.com.br/og-compartilhamento.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Capa do livro WMS Guia Masterclass de Implementação, de Eduardo Canal"
+    />
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Guia Masterclass de Implementação WMS — Eduardo Canal" />
+    <meta
+      name="twitter:description"
+      content="O guia prático para implementar WMS em operação logística in house: integrar ERP, escolher o sistema e construir a base para a eficiência do armazém."
+    />
+    <meta
+      name="twitter:image"
+      content="https://wmsbaseparaeficiencia.com.br/og-compartilhamento.jpg"
+    />
   </head>
 
   <body>

@@ -18,6 +18,13 @@ export function Layout() {
   // como sair da conta — a pessoa entrava e ficava sem saída.
   const { sessao, logado } = useSessao()
   const ehAdmin = sessao?.user?.papel === 'admin' || sessao?.user?.papel === 'suporte'
+  // EXIBIÇÃO TEMPORÁRIA DE DIAGNÓSTICO (28/11) — o dono entrou como
+  // administrador e a área abriu como aluno. O menu some com "Painel" quando o
+  // papel não chega como admin, mas isso não dizia se o problema era o banco ou
+  // a leitura do perfil. Este selo mostra o papel que o SERVIDOR devolveu no
+  // auth-refresh, para o diagnóstico parar de ser adivinhação.
+  // Remover quando o caso estiver fechado: só admin vê, então não vaza para
+  // visitante nem para aluno.
 
   function sair() {
     api.sair()
@@ -116,6 +123,16 @@ export function Layout() {
                   >
                     Painel
                   </Link>
+                )}
+                {/* Selo de diagnóstico: só aparece para quem JÁ é admin/suporte,
+                    então nunca é visto por aluno ou visitante. */}
+                {ehAdmin && (
+                  <span
+                    className="rounded bg-muted px-2 py-0.5 text-[11px] font-normal text-muted-foreground"
+                    title="Papel devolvido pelo servidor no auth-refresh"
+                  >
+                    papel: {sessao?.user?.papel ?? 'desconhecido'}
+                  </span>
                 )}
                 <Button size="sm" variant="outline" onClick={sair}>
                   Sair

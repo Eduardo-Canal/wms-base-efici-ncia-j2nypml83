@@ -35,6 +35,9 @@ export default function MinhaArea() {
   const [emBreve, setEmBreve] = useState<CursoEmBreve[]>([])
   const [recomendada, setRecomendada] = useState<{ aula: Aula; motivo: string } | null>(null)
   const [aberto, setAberto] = useState<string>('')
+  // Admin/suporte não tem matrícula: para eles a área vazia é o estado normal,
+  // e o caminho útil é o painel, não a compra. O papel vem do servidor.
+  const [equipe, setEquipe] = useState(false)
 
   const carregar = useCallback(async () => {
     setCarregando(true)
@@ -45,8 +48,10 @@ export default function MinhaArea() {
     }
     try {
       const perfil = await api.meuPerfil().catch(() => null)
-      if (perfil) setNome(perfil.name || '')
-      else
+      if (perfil) {
+        setNome(perfil.name || '')
+        setEquipe(perfil.papel === 'admin' || perfil.papel === 'suporte')
+      } else
         await api
           .carregarPerfil()
           .then((p) => setNome(p?.name || ''))
@@ -180,6 +185,16 @@ export default function MinhaArea() {
             <Button asChild variant="outline" className="h-11">
               <Link to="/ead/voucher">Tenho um código</Link>
             </Button>
+            {/* ACESSO DA EQUIPE (28/11): o dono tem conta admin e nenhuma
+                matrícula — é exatamente o caso desta tela vazia. Para ele,
+                "Ver os cursos" caía na compra, que ainda não deve acontecer.
+                Este link só aparece para admin/suporte, lido do perfil que o
+                servidor confirmou (não do token). A barreira continua no hook. */}
+            {equipe && (
+              <Button asChild variant="ghost" className="h-11">
+                <Link to="/ead/admin">Abrir o painel</Link>
+              </Button>
+            )}
           </div>
         </div>
 
